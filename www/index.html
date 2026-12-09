@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Шёпот страниц</title>
+  <title>Librel</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-paper: #231418;
@@ -16,38 +16,51 @@
       --text-main: #F2EAE6;
       --text-muted: #B8A2A7;
       --accent: #C77E8C;
+      --accent-contrast: #161214;
       --accent-soft: rgba(199, 126, 140, 0.22);
       --border-soft: rgba(242, 234, 230, 0.11);
       --reader-font: 'Literata', Georgia, serif;
       --font-size: 17px;
       --line-height: 1.72;
-      --col-width: 76%;
+      --col-width: 78%;
     }
 
     [data-theme="charcoal"] {
       --bg-paper: #161618; --bg-elevated: #202024; --bg-panel: #111113;
       --text-main: #EAE6DF; --text-muted: #9E9B95;
-      --accent: #9A98A1; --accent-soft: rgba(154, 152, 161, 0.22);
+      --accent: #9A98A1; --accent-contrast: #141416; --accent-soft: rgba(154, 152, 161, 0.22);
+      --border-soft: rgba(234, 230, 223, 0.11);
     }
     [data-theme="bordeaux"] {
       --bg-paper: #231418; --bg-elevated: #2E1B20; --bg-panel: #1A0E11;
       --text-main: #F2EAE6; --text-muted: #B8A2A7;
-      --accent: #C77E8C; --accent-soft: rgba(199, 126, 140, 0.24);
+      --accent: #C77E8C; --accent-contrast: #161214; --accent-soft: rgba(199, 126, 140, 0.24);
+      --border-soft: rgba(242, 234, 230, 0.11);
     }
     [data-theme="plum"] {
       --bg-paper: #1C1826; --bg-elevated: #262133; --bg-panel: #15121D;
       --text-main: #ECE9F2; --text-muted: #A9A2B8;
-      --accent: #9E8EC4; --accent-soft: rgba(158, 142, 196, 0.24);
+      --accent: #9E8EC4; --accent-contrast: #15121D; --accent-soft: rgba(158, 142, 196, 0.24);
+      --border-soft: rgba(236, 233, 242, 0.11);
     }
     [data-theme="sage"] {
       --bg-paper: #151F1D; --bg-elevated: #1E2C29; --bg-panel: #0F1715;
       --text-main: #E5ECE9; --text-muted: #96ABA5;
-      --accent: #7FA89E; --accent-soft: rgba(127, 168, 158, 0.24);
+      --accent: #7FA89E; --accent-contrast: #0F1715; --accent-soft: rgba(127, 168, 158, 0.24);
+      --border-soft: rgba(229, 236, 233, 0.11);
     }
     [data-theme="chocolate"] {
       --bg-paper: #1F1916; --bg-elevated: #2B231F; --bg-panel: #171210;
       --text-main: #EFE8DF; --text-muted: #B3A499;
-      --accent: #C29B82; --accent-soft: rgba(194, 155, 130, 0.24);
+      --accent: #C29B82; --accent-contrast: #171210; --accent-soft: rgba(194, 155, 130, 0.24);
+      --border-soft: rgba(239, 232, 223, 0.11);
+    }
+    /* Светлая тема с тёмным шрифтом */
+    [data-theme="parchment"] {
+      --bg-paper: #F5EFE6; --bg-elevated: #EAE0D2; --bg-panel: #E0D4C3;
+      --text-main: #2A211E; --text-muted: #6E5F59;
+      --accent: #9E4758; --accent-contrast: #FAF5EE; --accent-soft: rgba(158, 71, 88, 0.14);
+      --border-soft: rgba(42, 33, 30, 0.13);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -67,7 +80,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.045;
+      opacity: 0.04;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -115,16 +128,21 @@
     .btn:active { transform: scale(0.97); }
     .btn-accent {
       background: var(--accent);
-      color: #161214;
+      color: var(--accent-contrast);
       border-color: transparent;
       font-weight: 600;
     }
     .btn-danger {
       background: rgba(214, 90, 108, 0.16);
-      color: #ff9aa8;
+      color: #e05a6d;
       border-color: rgba(214, 90, 108, 0.35);
     }
     .btn-icon { padding: 7px 10px; }
+    .btn-icon.bookmarked {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: transparent;
+    }
 
     /* ПОЛКИ И ПАПКИ */
     .shelf-wrap { padding: 14px 14px 90px; max-width: 760px; margin: 0 auto; }
@@ -149,7 +167,7 @@
     }
     .folder-pill.active {
       background: var(--accent);
-      color: #161214;
+      color: var(--accent-contrast);
       border-color: transparent;
       font-weight: 600;
     }
@@ -185,12 +203,11 @@
       font-size: 18px;
       font-weight: 700;
       line-height: 1.2;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.65);
     }
     .book-edit-btn {
       position: absolute;
       top: 8px; right: 8px;
-      background: rgba(18, 14, 16, 0.76);
+      background: var(--bg-panel);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
       width: 30px; height: 30px;
@@ -198,11 +215,12 @@
       display: grid; place-items: center;
       font-size: 13px;
       z-index: 2;
+      opacity: 0.88;
     }
     .book-info { padding: 10px 11px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .book-name { font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 3px; }
     .book-author { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-    .book-progress-bar { height: 4px; background: rgba(255,255,255,0.09); border-radius: 4px; overflow: hidden; }
+    .book-progress-bar { height: 4px; background: var(--border-soft); border-radius: 4px; overflow: hidden; }
     .book-progress-fill { height: 100%; background: var(--accent); border-radius: 4px; }
 
     /* ЧИТАЛКА */
@@ -233,6 +251,12 @@
     .para-row {
       position: relative;
       margin-bottom: 1.08em;
+      border-radius: 8px;
+      transition: background 0.4s ease;
+    }
+    .para-row.flash-highlight {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 6px var(--accent-soft);
     }
     .para-text {
       text-indent: 1.3em;
@@ -242,7 +266,7 @@
       z-index: 2;
     }
 
-    /* ЗОНЫ НАКЛЕЙКИ СТИКЕРОВ (ПОЛЯ И ПОВЕРХ ТЕКСТА) */
+    /* ЗОНЫ НАКЛЕЙКИ СТИКЕРОВ */
     .sticker-drop-overlay {
       display: none;
       position: absolute;
@@ -255,41 +279,26 @@
     }
     .sticker-mode .sticker-drop-overlay { display: block; }
 
-    /* СТИКЕР (МОЖЕТ ЛЕПИТЬСЯ И НА ПОЛЯ, И ПОВЕРХ ТЕКСТА) */
+    /* СТИКЕР (ЖЕСТЫ 1 И 2 ПАЛЬЦАМИ, БЕЗ БЕЛОЙ ОБВОДКИ) */
     .field-sticker {
       position: absolute;
       z-index: 15;
-      cursor: pointer;
+      cursor: grab;
       user-select: none;
+      touch-action: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.32));
     }
     .field-sticker.selected {
       outline: 1.5px dashed var(--accent);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
       z-index: 30;
     }
-    .field-sticker img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-
-    /* РУКОПИСНАЯ МАРГИНАЛИЯ НА ПОЛЯХ */
-    .margin-handnote {
-      position: absolute;
-      top: 0;
-      width: 68px;
-      font-family: 'Caveat', cursive;
-      font-size: 15px;
-      line-height: 1.1;
-      color: var(--accent);
-      z-index: 12;
-      cursor: pointer;
-      word-break: break-word;
-      opacity: 0.92;
+    .field-sticker img {
+      width: 100%; height: 100%; object-fit: contain; pointer-events: none;
     }
-    .margin-handnote.left { right: calc(100% + 6px); text-align: right; transform: rotate(-4deg); }
-    .margin-handnote.right { left: calc(100% + 6px); text-align: left; transform: rotate(4deg); }
 
     /* ВЕКТОРНЫЙ СЛОЙ КАРАНДАША НА АБЗАЦЕ */
     .para-svg-layer {
@@ -309,27 +318,53 @@
     }
     .draw-mode .para-text { user-select: none; }
 
-    /* КАПЕЛЬКА ЗАМЕТКИ */
+    /* ЧИСТАЯ ПЕРЕВЁРНУТАЯ КАПЕЛЬКА ЗАМЕТКИ (БЕЗ ЭМОДЗИ ВНУТРИ) */
     .drop-pin {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px; height: 22px;
-      margin: 0 4px;
+      width: 17px;
+      height: 17px;
+      margin: 0 3px;
       vertical-align: middle;
       background: var(--accent);
-      color: #161214;
-      border-radius: 50% 50% 50% 4px;
+      color: var(--accent-contrast);
+      border-radius: 50% 50% 50% 3px;
       transform: rotate(-45deg);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      user-select: none;
     }
-    .drop-pin span { transform: rotate(45deg); display: inline-block; }
+    .drop-pin span {
+      transform: rotate(45deg);
+      display: inline-block;
+      line-height: 1;
+    }
 
     .quote-hl { border-radius: 4px; padding: 1px 2px; cursor: pointer; }
     .glossary-term { border-bottom: 1.5px dotted var(--accent); cursor: pointer; padding-bottom: 1px; }
+
+    /* КНОПКА ВОЗВРАТА ПОСЛЕ ПЕРЕХОДА ПО ЦИТАТЕ */
+    .return-pill {
+      position: fixed;
+      bottom: calc(68px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      background: var(--bg-panel);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 7px 12px 7px 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .return-pill.show { display: flex; }
 
     /* НИЖНЯЯ ПАНЕЛЬ ЧИТАЛКИ */
     .bottom-dock {
@@ -375,7 +410,7 @@
       display: none;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
     }
     .floating-bar.show { display: flex; }
     .ctrl-row { display: flex; align-items: center; gap: 8px; font-size: 12px; width: 100%; }
@@ -383,7 +418,7 @@
     input[type="range"] { flex: 1; min-width: 0; width: 100%; accent-color: var(--accent); }
     .swatch {
       width: 22px; height: 22px; border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.35);
+      border: 1.5px solid var(--border-soft);
       cursor: pointer; flex-shrink: 0;
     }
 
@@ -391,7 +426,7 @@
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 6, 8, 0.68);
+      background: rgba(8, 6, 8, 0.65);
       z-index: 70;
       display: none;
       align-items: flex-end;
@@ -427,7 +462,7 @@
       border-radius: 18px;
       padding: 16px;
       margin: auto;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.55);
     }
 
     textarea, input[type="text"], input[type="email"], input[type="password"] {
@@ -459,10 +494,10 @@
       justify-content: center;
       padding: 6px;
       cursor: pointer;
-      position: relative;
     }
     .sticker-cell img { width: 100%; height: 100%; object-fit: contain; }
 
+    /* ОГЛАВЛЕНИЕ СО СТАТУСОМ ПРОЧТЕНИЯ */
     .toc-item {
       padding: 11px 12px;
       border-radius: 12px;
@@ -470,10 +505,22 @@
       border: 1px solid var(--border-soft);
       margin-bottom: 8px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .toc-item.current { border-color: var(--accent); }
-    .cardiogram-bar { display: flex; align-items: center; gap: 4px; margin-top: 6px; min-height: 10px; }
-    .cardio-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .ch-status {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ch-status.read { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .ch-status.reading { background: var(--accent); color: var(--accent-contrast); font-weight: 600; }
+    .ch-status.unread { color: var(--text-muted); border: 1px solid var(--border-soft); }
 
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip {
@@ -485,7 +532,7 @@
       font-size: 12px;
       cursor: pointer;
     }
-    .chip.active-tab { background: var(--accent); color: #161214; border-color: transparent; font-weight: 600; }
+    .chip.active-tab { background: var(--accent); color: var(--accent-contrast); border-color: transparent; font-weight: 600; }
   </style>
 </head>
 <body data-theme="bordeaux" class="paper-texture">
@@ -505,7 +552,6 @@
     </div>
 
     <div class="shelf-wrap">
-      <!-- Панель папок -->
       <div id="foldersBar" class="folders-bar"></div>
       <div id="shelfGrid" class="shelf-grid"></div>
     </div>
@@ -519,7 +565,7 @@
         <div id="readerBookTitle" style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
         <div id="readerChapterLabel" style="font-size:11px; color:var(--text-muted);"></div>
       </div>
-      <button class="btn btn-icon" id="bookmarkBtn" onclick="toggleBookmark()" title="Закладка">🔖</button>
+      <button class="btn btn-icon" id="bookmarkBtn" onclick="toggleBookmark()" title="Поставить закладку на это место">🔖</button>
     </div>
 
     <div id="readerStage" class="reader-stage" onclick="handleStageBackgroundTap(event)">
@@ -531,12 +577,17 @@
       <button class="btn btn-accent" onclick="nextChapter()">След. глава →</button>
     </div>
 
+    <!-- Кнопка возврата на место чтения после прыжка к цитате -->
+    <div id="returnPill" class="return-pill">
+      <span id="returnPillLabel" style="cursor:pointer; font-weight:600; color:var(--accent);" onclick="returnToSavedSpot()">↩ Вернуться к чтению</span>
+      <span style="cursor:pointer; opacity:0.65; padding:0 4px;" onclick="hideReturnPill()">✕</span>
+    </div>
+
     <!-- Панель при выделении текста -->
     <div id="selectionBar" class="floating-bar" style="flex-direction:row; flex-wrap:wrap; justify-content:center;">
       <div id="markerSwatches" style="display:flex; gap:5px; align-items:center;"></div>
       <button class="btn" style="padding:5px 8px; font-size:12px;" onclick="openNewMarkerModal()">+ Маркер</button>
-      <button class="btn" style="padding:5px 8px; font-size:12px;" onclick="openAddDropPinModal()">💧 Капелька</button>
-      <button class="btn" style="padding:5px 8px; font-size:12px;" onclick="openAddMarginaliaModal()">✍️ На полях</button>
+      <button class="btn" style="padding:5px 8px; font-size:12px;" onclick="openAddDropPinModal()">💧 Заметка</button>
       <button class="btn" style="padding:5px 8px; font-size:12px;" onclick="openAddGlossaryModal()">📖 В глоссарий</button>
     </div>
 
@@ -557,25 +608,14 @@
       </div>
     </div>
 
-    <!-- Контроллер выбранного стикера (поля + поверх текста) -->
+    <!-- Панель выбранного стикера (управление жестами 1 и 2 пальцами) -->
     <div id="stickerControls" class="floating-bar" onclick="event.stopPropagation()">
-      <div class="ctrl-row">
-        <span class="ctrl-label">Поворот: <b id="angleVal">0°</b></span>
-        <input type="range" id="stickerAngleSlider" min="-180" max="180" value="0" oninput="updateSelectedSticker('angle', this.value)" />
+      <div style="font-size:11.5px; color:var(--text-muted); text-align:center;">
+        1 палец — двигать · 2 пальца — крутить и менять размер
       </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">X (поле ↔ текст)</span>
-        <input type="range" id="stickerXSlider" min="-22" max="112" value="-15" oninput="updateSelectedSticker('xPct', this.value)" />
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Y</span>
-        <input type="range" id="stickerYSlider" min="-30" max="140" value="0" oninput="updateSelectedSticker('offsetY', this.value)" />
-        <span class="ctrl-label">Размер</span>
-        <input type="range" id="stickerScaleSlider" min="36" max="110" value="58" oninput="updateSelectedSticker('size', this.value)" />
-      </div>
-      <div class="ctrl-row" style="justify-content:space-between; margin-top:2px;">
-        <button class="btn btn-danger" style="padding:6px 11px; font-size:12px;" onclick="deleteSelectedSticker()">🗑 Удалить</button>
-        <button class="btn btn-accent" style="padding:6px 14px; font-size:12px;" onclick="deselectSticker()">✓ Готово</button>
+      <div class="ctrl-row" style="justify-content:space-between;">
+        <button class="btn btn-danger" style="padding:6px 12px; font-size:12px;" onclick="deleteSelectedSticker()">🗑 Удалить стикер</button>
+        <button class="btn btn-accent" style="padding:6px 16px; font-size:12px;" onclick="deselectSticker()">✓ Готово</button>
       </div>
     </div>
 
@@ -599,8 +639,8 @@
     /* =========================================================================
        ВСТАВЬ СЮДА ДАННЫЕ ИЗ SUPABASE (Project Settings -> API)
        ========================================================================= */
-    const SUPABASE_URL = 'ВСТАВЬ_СЮДА_SUPABASE_URL';
-    const SUPABASE_ANON_KEY = 'ВСТАВЬ_СЮДА_SUPABASE_ANON_KEY';
+    const SUPABASE_URL = 'https://fvhlzvckmtbtvaftfegc.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_secret_dxe5Kmv5Nrkn09H6ZNygYw_OG_Q9Fcd';
 
     const sb = (SUPABASE_URL.startsWith('http') && window.supabase)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -613,21 +653,21 @@
       { id: 'm_lore',  name: 'Сюжет и лор', color: '#8BB8A8' },
       { id: 'm_flag',  name: 'Вопросы / бесит', color: '#D4A373' }
     ];
-    const PENCIL_PALETTE = ['#E08E9D', '#9E8EC4', '#7FA89E', '#E3B873', '#8FA8C8', '#F2EAE6'];
+    const PENCIL_PALETTE = ['#E08E9D', '#9E8EC4', '#7FA89E', '#E3B873', '#8FA8C8', '#2A211E'];
 
     let appState = {
       user: null,
       books: [],
       activeFolder: 'Все',
-      myPacks: [],        // [{ id, share_code, title, stickers: [{ id, dataUrl }] }]
-      myStickers: [],     // выбранные в пенал стикеры [{ id, dataUrl, packTitle }]
+      myPacks: [],
+      myStickers: [],
       settings: {
         theme: 'bordeaux',
         fontFamily: "'Literata', Georgia, serif",
         customFontName: '',
         fontSize: 17,
         lineHeight: 1.72,
-        colWidth: 76,
+        colWidth: 78,
         paperTexture: true,
         customFolders: [],
         customMarkers: [...DEFAULT_MARKERS]
@@ -635,16 +675,16 @@
       currentBook: null,
       parsedChapters: [],
       bookDetails: {
-        pinNotes: [],
-        marginalia: [],   // [{ id, ch, pIdx, side, text }]
-        drawings: [],     // [{ id, ch, pIdx, color, width, opacity, points: [[xPct, yPx], ...] }]
-        quotes: [],
-        glossary: [],
-        bookmarks: [],
-        stickers: []      // [{ id, ch, pIdx, xPct, offsetY, angle, size, dataUrl }]
+        pinNotes: [],    // [{ id, ch, pIdx, charOffset, text }]
+        drawings: [],    // [{ id, ch, pIdx, color, width, opacity, points }]
+        quotes: [],      // [{ id, ch, pIdx, text, markerId }]
+        glossary: [],    // [{ id, term, stem, note }]
+        bookmarks: [],   // [{ id, ch, scrollPct, preview }]
+        stickers: []     // [{ id, ch, pIdx, xPct, offsetY, angle, size, dataUrl }]
       },
       activePencilSticker: null,
       selectedFieldStickerId: null,
+      returnSpot: null,  // { ch, scrollY, scrollPct }
       saveTimer: null
     };
 
@@ -736,7 +776,7 @@
         openPopup(`
           <h3 class="sheet-title">👤 Локальный режим</h3>
           <div style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
-            Сейчас приложение работает офлайн на этом телефоне. Чтобы включить регистрацию аккаунта, облачную синхронизацию и обмен стикерпаками по коду, впиши <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> в начале файла <code>index.html</code>.
+            Сейчас приложение работает на этом телефоне. Чтобы включить регистрацию аккаунта и обмен стикерпаками по коду, впиши <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> в начале <code>index.html</code>.
           </div>
           <button class="btn btn-accent" style="width:100%;" onclick="closeModal()">Понятно</button>
         `);
@@ -1009,6 +1049,9 @@
       const meta = appState.books.find(b => b.bookId === bookId);
       if (!meta) return;
       appState.currentBook = { ...meta };
+      appState.returnSpot = null;
+      hideReturnPill();
+
       document.getElementById('shelfScreen').classList.remove('active');
       document.getElementById('readerScreen').classList.add('active');
       document.getElementById('readerBookTitle').textContent = meta.title;
@@ -1016,10 +1059,9 @@
       const chapters = await idb.get('books', 'chapters_' + bookId);
       appState.parsedChapters = chapters || [{ title: meta.title, paragraphs: ['Текст книги хранится локально на устройстве, где файл был загружен.'] }];
 
-      // Загружаем детали книги из локального кэша или Supabase
       const localDet = JSON.parse(localStorage.getItem('ws_det_' + bookId) || 'null');
       appState.bookDetails = {
-        pinNotes: [], marginalia: [], drawings: [], quotes: [], glossary: [], bookmarks: [], stickers: [],
+        pinNotes: [], drawings: [], quotes: [], glossary: [], bookmarks: [], stickers: [],
         ...(localDet || {})
       };
 
@@ -1028,7 +1070,6 @@
         if (data) {
           appState.bookDetails = {
             pinNotes: data.pin_notes || [],
-            marginalia: data.marginalia || [],
             drawings: data.drawings || [],
             quotes: data.quotes || [],
             glossary: data.glossary || [],
@@ -1045,13 +1086,14 @@
       flushBookSave();
       deselectSticker();
       toggleDrawMode(false);
+      hideReturnPill();
       document.getElementById('readerScreen').classList.remove('active');
       document.getElementById('shelfScreen').classList.add('active');
       renderShelf();
     }
 
     /* ======================== ОТРИСОВКА ГЛАВЫ ======================== */
-    function renderChapter(chIdx, restoreScrollPct = 0) {
+    function renderChapter(chIdx, restoreScrollPct = 0, targetPIdx = null) {
       const total = appState.parsedChapters.length;
       chIdx = Math.max(0, Math.min(total - 1, chIdx));
       appState.currentBook.chapterIdx = chIdx;
@@ -1067,12 +1109,10 @@
         row.className = 'para-row';
         row.dataset.pidx = pIdx;
 
-        // Слой наклейки стикера (поля + поверх текста)
         const dropZone = document.createElement('div');
         dropZone.className = 'sticker-drop-overlay';
         dropZone.onclick = (e) => handleStickerDropOnRow(e, row, pIdx);
 
-        // Векторный SVG-слой для карандаша
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('class', 'para-svg-layer');
         svg.setAttribute('viewBox', '0 0 100 100');
@@ -1090,13 +1130,21 @@
         col.appendChild(row);
 
         renderParagraphDrawings(svg, chIdx, pIdx);
-        renderParagraphMarginalia(row, chIdx, pIdx);
       });
 
       renderChapterStickers(chIdx);
       updateBookmarkIcon();
 
       requestAnimationFrame(() => {
+        if (targetPIdx !== null) {
+          const targetRow = document.querySelector(`.para-row[data-pidx="${targetPIdx}"]`);
+          if (targetRow) {
+            targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetRow.classList.add('flash-highlight');
+            setTimeout(() => targetRow.classList.remove('flash-highlight'), 1800);
+            return;
+          }
+        }
         if (restoreScrollPct > 0) {
           const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
           window.scrollTo(0, maxScroll * restoreScrollPct);
@@ -1106,9 +1154,10 @@
       });
     }
 
-    function decorateParagraphHtml(text, chIdx, pIdx) {
-      let html = escapeHtml(text);
+    function decorateParagraphHtml(rawText, chIdx, pIdx) {
+      let html = escapeHtml(rawText);
 
+      // 1. Подсветка цитат
       (appState.bookDetails.quotes || []).filter(q => q.ch === chIdx && q.pIdx === pIdx).forEach(q => {
         const marker = (appState.settings.customMarkers || []).find(m => m.id === q.markerId) || DEFAULT_MARKERS[0];
         const esc = escapeHtml(q.text);
@@ -1117,17 +1166,115 @@
         }
       });
 
+      // 2. Глоссарий с пунктиром
       (appState.bookDetails.glossary || []).forEach(g => {
         if (!g.stem || g.stem.length < 3) return;
         const rx = new RegExp(`(^|[^а-яА-ЯёЁa-zA-Z])(${escapeRegex(g.stem)}[а-яА-ЯёЁa-zA-Z]{0,4})`, 'gi');
         html = html.split(/(<[^>]+>)/g).map(part => part.startsWith('<') ? part : part.replace(rx, (m, p1, w) => `${p1}<span class="glossary-term" onclick="event.stopPropagation(); openGlossaryCard('${g.id}')">${w}</span>`)).join('');
       });
 
+      // 3. Капельки заметок ровно в том месте текста, где они оставлены (без эмодзи внутри)
       const pins = (appState.bookDetails.pinNotes || []).filter(n => n.ch === chIdx && n.pIdx === pIdx);
       if (pins.length > 0) {
-        html += `<span class="drop-pin" onclick="event.stopPropagation(); openPinNotesViewer(${chIdx}, ${pIdx})"><span>${pins.length > 1 ? pins.length : '💧'}</span></span>`;
+        const grouped = {};
+        pins.forEach(pin => {
+          const pos = typeof pin.charOffset === 'number' ? Math.min(rawText.length, Math.max(0, pin.charOffset)) : rawText.length;
+          if (!grouped[pos]) grouped[pos] = [];
+          grouped[pos].push(pin);
+        });
+
+        html = insertPinsAtOffsets(html, grouped, chIdx, pIdx);
       }
+
       return html;
+    }
+
+    function insertPinsAtOffsets(html, groupedByOffset, chIdx, pIdx) {
+      const offsets = Object.keys(groupedByOffset).map(Number).sort((a, b) => a - b);
+      let out = '';
+      let visCount = 0;
+      let i = 0;
+      let nextIdx = 0;
+
+      const emitPin = (offset) => {
+        const list = groupedByOffset[offset];
+        const label = list.length > 1 ? list.length : '';
+        out += `<span class="drop-pin" onclick="event.stopPropagation(); openPinNotesViewer(${chIdx}, ${pIdx}, ${offset})" title="Открыть заметку"><span>${label}</span></span>`;
+      };
+
+      while (i < html.length) {
+        while (nextIdx < offsets.length && offsets[nextIdx] === visCount) {
+          emitPin(offsets[nextIdx]);
+          nextIdx++;
+        }
+
+        if (html[i] === '<') {
+          const close = html.indexOf('>', i);
+          if (close > -1) {
+            out += html.slice(i, close + 1);
+            i = close + 1;
+            continue;
+          }
+        }
+
+        if (html[i] === '&') {
+          const semi = html.indexOf(';', i);
+          if (semi > -1 && semi - i < 10) {
+            out += html.slice(i, semi + 1);
+            i = semi + 1;
+            visCount++;
+            continue;
+          }
+        }
+
+        out += html[i];
+        i++;
+        visCount++;
+      }
+
+      while (nextIdx < offsets.length) {
+        emitPin(offsets[nextIdx]);
+        nextIdx++;
+      }
+
+      return out;
+    }
+
+    /* ======================== ПЕРЕХОД ПО ЦИТАТЕ И ВОЗВРАТ К ЧТЕНИЮ ======================== */
+    function jumpToBookSpot(targetCh, targetPIdx = null, targetScrollPct = 0) {
+      // Запоминаем текущую позицию чтения, если ещё не сохранена
+      if (!appState.returnSpot && appState.currentBook) {
+        appState.returnSpot = {
+          ch: appState.currentBook.chapterIdx || 0,
+          scrollY: window.scrollY,
+          scrollPct: appState.currentBook.scrollPct || 0
+        };
+      }
+      closeModal();
+      renderChapter(targetCh, targetScrollPct, targetPIdx);
+
+      if (appState.returnSpot) {
+        const pill = document.getElementById('returnPill');
+        const lbl = document.getElementById('returnPillLabel');
+        lbl.textContent = `↩ Вернуться к чтению (Гл. ${appState.returnSpot.ch + 1})`;
+        pill.classList.add('show');
+      }
+    }
+
+    function returnToSavedSpot() {
+      if (!appState.returnSpot) return;
+      const spot = { ...appState.returnSpot };
+      hideReturnPill();
+      renderChapter(spot.ch, spot.scrollPct, null);
+      requestAnimationFrame(() => {
+        if (spot.scrollY > 0) window.scrollTo(0, spot.scrollY);
+      });
+    }
+
+    function hideReturnPill() {
+      appState.returnSpot = null;
+      const pill = document.getElementById('returnPill');
+      if (pill) pill.classList.remove('show');
     }
 
     /* ======================== КАРАНДАШИК НА ПОЛЯХ (SVG) ======================== */
@@ -1141,7 +1288,7 @@
         deselectSticker();
         const box = document.getElementById('pencilColors');
         box.innerHTML = PENCIL_PALETTE.map(c => `
-          <div class="swatch" style="background:${c}; ${drawState.color===c?'outline:2px solid #fff;':''}" onclick="drawState.color='${c}'; toggleDrawMode(true)"></div>
+          <div class="swatch" style="background:${c}; ${drawState.color===c?'outline:2px solid var(--text-main);':''}" onclick="drawState.color='${c}'; toggleDrawMode(true)"></div>
         `).join('');
         bar.classList.add('show');
       } else {
@@ -1211,56 +1358,7 @@
       }
     }
 
-    /* ======================== РУКОПИСНЫЕ МАРГИНАЛИИ НА ПОЛЯХ ======================== */
-    function openAddMarginaliaModal() {
-      if (!currentSelection) return;
-      const snap = { ...currentSelection };
-      window.getSelection().removeAllRanges();
-      document.getElementById('selectionBar').classList.remove('show');
-
-      openPopup(`
-        <h3 class="sheet-title">✍️ Подпись на полях</h3>
-        <input type="text" id="margText" maxlength="70" placeholder="Короткая пометка от руки (до 70 символов)..." style="margin-bottom:10px;" />
-        <div style="display:flex; gap:8px; margin-bottom:14px;">
-          <label class="chip" style="flex:1; text-align:center;"><input type="radio" name="margSide" value="left" checked /> Левое поле</label>
-          <label class="chip" style="flex:1; text-align:center;"><input type="radio" name="margSide" value="right" /> Правое поле</label>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button class="btn" onclick="closeModal()">Отмена</button>
-          <button class="btn btn-accent" onclick="saveMarginalia(${snap.ch}, ${snap.pIdx})">Написать</button>
-        </div>
-      `);
-    }
-
-    function saveMarginalia(ch, pIdx) {
-      const text = document.getElementById('margText').value.trim();
-      const side = document.querySelector('input[name="margSide"]:checked')?.value || 'left';
-      if (!text) return;
-      appState.bookDetails.marginalia.push({ id: 'mg_' + Date.now(), ch, pIdx, side, text });
-      closeModal();
-      renderChapter(ch, appState.currentBook.scrollPct);
-      scheduleBookSave();
-    }
-
-    function renderParagraphMarginalia(row, chIdx, pIdx) {
-      (appState.bookDetails.marginalia || []).filter(m => m.ch === chIdx && m.pIdx === pIdx).forEach((m, idx) => {
-        const el = document.createElement('div');
-        el.className = `margin-handnote ${m.side}`;
-        el.style.top = (idx * 34) + 'px';
-        el.textContent = m.text;
-        el.onclick = (e) => {
-          e.stopPropagation();
-          if (confirm(`Удалить подпись на полях: «${m.text}»?`)) {
-            appState.bookDetails.marginalia = appState.bookDetails.marginalia.filter(x => x.id !== m.id);
-            renderChapter(chIdx, appState.currentBook.scrollPct);
-            scheduleBookSave();
-          }
-        };
-        row.appendChild(el);
-      });
-    }
-
-    /* ======================== СВОИ СТИКЕРПАКИ ИЗ ГАЛЕРЕИ И ОБМЕН ПО КОДУ ======================== */
+    /* ======================== СВОИ СТИКЕРПАКИ ИЗ ГАЛЕРЕИ (БЕЗ БЕЛОЙ ОБВОДКИ) ======================== */
     function openStickerModal(tab = 'case') {
       deselectSticker();
       toggleDrawMode(false);
@@ -1279,11 +1377,7 @@
           : `<div style="text-align:center; padding:24px; color:var(--text-muted);">В пенале пока пусто. Создай свой стикерпак из галереи или введи код пака друга.</div>`;
       } else if (tab === 'create') {
         bodyHtml = `
-          <input type="text" id="newPackTitle" placeholder="Название стикерпака (например: Реакции для фэнтези)" style="margin-bottom:10px;" />
-          <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:12px;">
-            <input type="checkbox" id="whiteStickerOutline" checked />
-            Белая виниловая окантовка наклейки
-          </label>
+          <input type="text" id="newPackTitle" placeholder="Название стикерпака (например: Реакции для фэнтези)" style="margin-bottom:12px;" />
           <label class="btn btn-accent" style="width:100%;">
             🖼️ Выбрать картинки из галереи
             <input type="file" accept="image/*" multiple hidden onchange="createPackFromGallery(event)" />
@@ -1324,11 +1418,10 @@
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
       const title = document.getElementById('newPackTitle').value.trim() || 'Мой стикерпак';
-      const addOutline = document.getElementById('whiteStickerOutline').checked;
 
       const stickers = [];
       for (const f of files.slice(0, 24)) {
-        const dataUrl = await processStickerImage(f, addOutline);
+        const dataUrl = await processCleanImage(f, 220);
         stickers.push({ id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), dataUrl });
       }
 
@@ -1352,29 +1445,20 @@
       openStickerModal('case');
     }
 
-    function processStickerImage(file, whiteOutline) {
+    function processCleanImage(file, maxSide) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          const maxSide = 210;
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const pad = whiteOutline ? 14 : 2;
           const w = Math.round(img.width * scale);
           const h = Math.round(img.height * scale);
-
           const canvas = document.createElement('canvas');
-          canvas.width = w + pad * 2;
-          canvas.height = h + pad * 2;
+          canvas.width = w;
+          canvas.height = h;
           const ctx = canvas.getContext('2d');
-
-          if (whiteOutline) {
-            ctx.fillStyle = '#FFFFFF';
-            ctx.beginPath();
-            ctx.roundRect(4, 4, w + pad * 2 - 8, h + pad * 2 - 8, 18);
-            ctx.fill();
-          }
-          ctx.drawImage(img, pad, pad, w, h);
-          resolve(canvas.toDataURL('image/webp', 0.82));
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/webp', 0.85));
         };
         img.src = URL.createObjectURL(file);
       });
@@ -1420,13 +1504,13 @@
           appState.myStickers.push({ ...st, id: 'st_' + Date.now() });
           persistLocalState();
           saveCloudSettings();
-          cell.style.borderColor = '#7FA89E';
+          cell.style.borderColor = 'var(--accent)';
         };
         grid.appendChild(cell);
       });
     }
 
-    /* ======================== РАЗМЕЩЕНИЕ СТИКЕРОВ НА ПОЛЯХ И ПОВЕРХ ТЕКСТА ======================== */
+    /* ======================== РАЗМЕЩЕНИЕ И МУЛЬТИТАЧ-ЖЕСТЫ СТИКЕРОВ ======================== */
     function activateStickerForPlacement(stickerId) {
       const st = appState.myStickers.find(x => x.id === stickerId);
       if (!st) return;
@@ -1440,8 +1524,8 @@
       if (!appState.activePencilSticker) return;
       const rect = row.getBoundingClientRect();
       const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
-      const offsetY = Math.round(e.clientY - rect.top - 28);
-      const tilt = Math.floor(Math.random() * 17) - 8;
+      const offsetY = Math.round(e.clientY - rect.top - 29);
+      const tilt = Math.floor(Math.random() * 15) - 7;
 
       const newSt = {
         id: 'fst_' + Date.now(),
@@ -1477,34 +1561,124 @@
         el.style.top = s.offsetY + 'px';
         el.style.transform = `rotate(${s.angle}deg)`;
         el.innerHTML = `<img src="${s.dataUrl}" />`;
-        el.onclick = (e) => {
-          e.stopPropagation();
-          appState.selectedFieldStickerId === s.id ? deselectSticker() : selectFieldSticker(s.id);
-        };
+
+        attachStickerGestures(el, row, s);
         row.appendChild(el);
+      });
+    }
+
+    function attachStickerGestures(el, row, stObj) {
+      let mode = null; // 'drag' | 'pinch'
+      let moved = false;
+      let startX = 0, startY = 0;
+      let origXPct = stObj.xPct, origOffsetY = stObj.offsetY;
+      let startDist = 0, startAngle = 0;
+      let origSize = stObj.size, origAngle = stObj.angle;
+
+      const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      const getAng = (t1, t2) => Math.atan2(t2.clientY - t1.clientY, t2.clientX - t1.clientX) * 180 / Math.PI;
+
+      el.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+        if (appState.selectedFieldStickerId !== stObj.id) {
+          selectFieldSticker(stObj.id);
+        }
+        if (e.touches.length === 1) {
+          mode = 'drag';
+          moved = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          origXPct = stObj.xPct;
+          origOffsetY = stObj.offsetY;
+        } else if (e.touches.length === 2) {
+          e.preventDefault();
+          mode = 'pinch';
+          moved = true;
+          startDist = getDist(e.touches[0], e.touches[1]);
+          startAngle = getAng(e.touches[0], e.touches[1]);
+          origSize = stObj.size;
+          origAngle = stObj.angle;
+        }
+      }, { passive: false });
+
+      el.addEventListener('touchmove', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (e.touches.length === 2) {
+          if (mode !== 'pinch') {
+            mode = 'pinch';
+            startDist = getDist(e.touches[0], e.touches[1]);
+            startAngle = getAng(e.touches[0], e.touches[1]);
+            origSize = stObj.size;
+            origAngle = stObj.angle;
+          }
+          const curDist = getDist(e.touches[0], e.touches[1]);
+          const curAng = getAng(e.touches[0], e.touches[1]);
+          const ratio = curDist / Math.max(1, startDist);
+          stObj.size = Math.round(Math.min(180, Math.max(28, origSize * ratio)));
+          stObj.angle = Math.round(origAngle + (curAng - startAngle));
+          el.style.width = stObj.size + 'px';
+          el.style.height = stObj.size + 'px';
+          el.style.transform = `rotate(${stObj.angle}deg)`;
+        } else if (e.touches.length === 1 && mode === 'drag') {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          const rowW = Math.max(1, row.offsetWidth);
+          stObj.xPct = Number((origXPct + (dx / rowW) * 100).toFixed(1));
+          stObj.offsetY = Math.round(origOffsetY + dy);
+          el.style.left = stObj.xPct + '%';
+          el.style.top = stObj.offsetY + 'px';
+        }
+      }, { passive: false });
+
+      el.addEventListener('touchend', (e) => {
+        e.stopPropagation();
+        if (e.touches.length === 1) {
+          mode = 'drag';
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          origXPct = stObj.xPct;
+          origOffsetY = stObj.offsetY;
+          return;
+        }
+        if (e.touches.length === 0) {
+          if (moved) scheduleBookSave();
+          mode = null;
+        }
+      });
+
+      // Поддержка мыши при тесте в браузере
+      el.addEventListener('mousedown', (e) => {
+        e.stopPropagation();
+        selectFieldSticker(stObj.id);
+        startX = e.clientX;
+        startY = e.clientY;
+        origXPct = stObj.xPct;
+        origOffsetY = stObj.offsetY;
+        const onMove = (ev) => {
+          const rowW = Math.max(1, row.offsetWidth);
+          stObj.xPct = Number((origXPct + ((ev.clientX - startX) / rowW) * 100).toFixed(1));
+          stObj.offsetY = Math.round(origOffsetY + (ev.clientY - startY));
+          el.style.left = stObj.xPct + '%';
+          el.style.top = stObj.offsetY + 'px';
+        };
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          scheduleBookSave();
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
       });
     }
 
     function selectFieldSticker(id) {
       appState.selectedFieldStickerId = id;
-      const st = appState.bookDetails.stickers.find(x => x.id === id);
-      if (!st) return;
-      document.querySelectorAll('.field-sticker').forEach(el => el.classList.toggle('selected', el.dataset.fstid === id));
-      document.getElementById('stickerAngleSlider').value = st.angle;
-      document.getElementById('angleVal').textContent = st.angle + '°';
-      document.getElementById('stickerXSlider').value = st.xPct;
-      document.getElementById('stickerYSlider').value = st.offsetY;
-      document.getElementById('stickerScaleSlider').value = st.size;
+      document.querySelectorAll('.field-sticker').forEach(el => {
+        el.classList.toggle('selected', el.dataset.fstid === id);
+      });
       document.getElementById('stickerControls').classList.add('show');
-    }
-
-    function updateSelectedSticker(prop, val) {
-      const st = appState.bookDetails.stickers.find(x => x.id === appState.selectedFieldStickerId);
-      if (!st) return;
-      st[prop] = Number(val);
-      if (prop === 'angle') document.getElementById('angleVal').textContent = val + '°';
-      renderChapterStickers(appState.currentBook.chapterIdx);
-      scheduleBookSave();
     }
 
     function deleteSelectedSticker() {
@@ -1540,7 +1714,27 @@
       const paraEl = anchor ? anchor.closest('.para-text') : null;
       if (!paraEl) { bar.classList.remove('show'); return; }
 
-      currentSelection = { text, ch: appState.currentBook.chapterIdx, pIdx: Number(paraEl.dataset.pidx) };
+      const ch = appState.currentBook.chapterIdx;
+      const pIdx = Number(paraEl.dataset.pidx);
+      const rawText = appState.parsedChapters[ch]?.paragraphs[pIdx] || '';
+
+      // Определяем точную позицию сразу после выделенного слова в абзаце
+      let approxOffset = rawText.length;
+      try {
+        const range = sel.getRangeAt(0);
+        const preRange = range.cloneRange();
+        preRange.selectNodeContents(paraEl);
+        preRange.setEnd(range.endContainer, range.endOffset);
+        approxOffset = preRange.toString().length;
+      } catch (e) {}
+
+      let charOffset = rawText.length;
+      let foundIdx = rawText.indexOf(text, Math.max(0, approxOffset - text.length - 12));
+      if (foundIdx === -1) foundIdx = rawText.indexOf(text);
+      if (foundIdx !== -1) charOffset = foundIdx + text.length;
+
+      currentSelection = { text, ch, pIdx, charOffset };
+
       const box = document.getElementById('markerSwatches');
       box.innerHTML = (appState.settings.customMarkers || DEFAULT_MARKERS).map(m =>
         `<div class="swatch" style="background:${m.color}" title="${escapeAttr(m.name)}" onclick="saveSelectedQuote('${m.id}')"></div>`
@@ -1550,7 +1744,13 @@
 
     function saveSelectedQuote(markerId) {
       if (!currentSelection) return;
-      appState.bookDetails.quotes.push({ id: 'q_' + Date.now(), ...currentSelection, markerId });
+      appState.bookDetails.quotes.push({
+        id: 'q_' + Date.now(),
+        ch: currentSelection.ch,
+        pIdx: currentSelection.pIdx,
+        text: currentSelection.text,
+        markerId
+      });
       window.getSelection().removeAllRanges();
       document.getElementById('selectionBar').classList.remove('show');
       renderChapter(appState.currentBook.chapterIdx, appState.currentBook.scrollPct);
@@ -1577,7 +1777,7 @@
         <h3 class="sheet-title">Новый маркер</h3>
         <input type="text" id="newMarkerName" placeholder="Название маркера" style="margin-bottom:12px;" />
         <div style="display:flex; gap:10px; justify-content:center; margin-bottom:14px;">
-          ${palette.map((c, i) => `<div class="swatch" data-col="${c}" style="width:28px; height:28px; background:${c}; ${i===0?'outline:2px solid #fff;':''}" onclick="document.querySelectorAll('#modalContent .swatch').forEach(s=>s.style.outline='none'); this.style.outline='2px solid #fff'; pickedCol='${c}';"></div>`).join('')}
+          ${palette.map((c, i) => `<div class="swatch" data-col="${c}" style="width:28px; height:28px; background:${c}; ${i===0?'outline:2px solid var(--text-main);':''}" onclick="document.querySelectorAll('#modalContent .swatch').forEach(s=>s.style.outline='none'); this.style.outline='2px solid var(--text-main)'; pickedCol='${c}';"></div>`).join('')}
         </div>
         <button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('newMarkerName').value.trim(); if(n){ const m={id:'m_'+Date.now(),name:n,color:pickedCol}; appState.settings.customMarkers.push(m); persistLocalState(); saveCloudSettings(); closeModal(); if(currentSelection) saveSelectedQuote(m.id); }">Создать</button>
       `);
@@ -1590,19 +1790,26 @@
       window.getSelection().removeAllRanges();
       document.getElementById('selectionBar').classList.remove('show');
       openPopup(`
-        <h3 class="sheet-title">💧 Заметка в капельке</h3>
+        <h3 class="sheet-title">Заметка к моменту</h3>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Капелька появится сразу после: <b>«${escapeHtml(snap.text.slice(0, 40))}»</b></div>
         <textarea id="dropPinText" rows="4" placeholder="Запиши мысль..."></textarea>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
           <button class="btn" onclick="closeModal()">Отмена</button>
-          <button class="btn btn-accent" onclick="const t=document.getElementById('dropPinText').value.trim(); if(t){ appState.bookDetails.pinNotes.push({id:'pin_'+Date.now(), ch:${snap.ch}, pIdx:${snap.pIdx}, text:t}); closeModal(); renderChapter(${snap.ch}, appState.currentBook.scrollPct); scheduleBookSave(); }">Сохранить</button>
+          <button class="btn btn-accent" onclick="const t=document.getElementById('dropPinText').value.trim(); if(t){ appState.bookDetails.pinNotes.push({id:'pin_'+Date.now(), ch:${snap.ch}, pIdx:${snap.pIdx}, charOffset:${snap.charOffset}, text:t}); closeModal(); renderChapter(${snap.ch}, appState.currentBook.scrollPct); scheduleBookSave(); }">Сохранить</button>
         </div>
       `);
     }
 
-    function openPinNotesViewer(ch, pIdx) {
-      const pins = appState.bookDetails.pinNotes.filter(n => n.ch === ch && n.pIdx === pIdx);
+    function openPinNotesViewer(ch, pIdx, charOffset) {
+      const pins = appState.bookDetails.pinNotes.filter(n => {
+        if (n.ch !== ch || n.pIdx !== pIdx) return false;
+        if (typeof charOffset === 'number' && typeof n.charOffset === 'number') {
+          return n.charOffset === charOffset;
+        }
+        return true;
+      });
       openPopup(`
-        <h3 class="sheet-title">💧 Заметки к абзацу</h3>
+        <h3 class="sheet-title">Заметки к моменту</h3>
         ${pins.map(p => `
           <div style="background:var(--bg-panel); padding:10px; border-radius:12px; margin-bottom:8px;">
             <div style="font-size:14px; white-space:pre-wrap;">${escapeHtml(p.text)}</div>
@@ -1644,7 +1851,7 @@
       `);
     }
 
-    /* ======================== БЛОКНОТ ОТЗЫВА, ОГЛАВЛЕНИЕ И ЦИТАТЫ ======================== */
+    /* ======================== БЛОКНОТ, ОГЛАВЛЕНИЕ СО СТАТУСАМИ, ЦИТАТЫ И ЗАКЛАДКИ ======================== */
     function openReviewNotepad() {
       const b = appState.currentBook;
       if (!b) return;
@@ -1683,20 +1890,24 @@
 
     function openTocModal() {
       const cur = appState.currentBook.chapterIdx || 0;
-      const markers = appState.settings.customMarkers || DEFAULT_MARKERS;
+      const curPct = appState.currentBook.scrollPct || 0;
+
       openSheet(`
-        <div class="sheet-title"><span>📑 Главы и кардиограмма</span></div>
+        <div class="sheet-title"><span>📑 Главы книги</span></div>
         ${appState.parsedChapters.map((ch, idx) => {
-          const dots = [
-            ...appState.bookDetails.quotes.filter(q => q.ch === idx).map(q => `<span class="cardio-dot" style="background:${(markers.find(x=>x.id===q.markerId)||markers[0]).color}"></span>`),
-            ...appState.bookDetails.pinNotes.filter(n => n.ch === idx).map(() => `<span style="font-size:11px;">💧</span>`),
-            ...appState.bookDetails.stickers.filter(s => s.ch === idx).map(() => `<span style="font-size:11px;">🧸</span>`),
-            ...appState.bookDetails.drawings.filter(d => d.ch === idx).map(() => `<span style="font-size:11px;">✏️</span>`)
-          ].join('');
+          let statusHtml = '';
+          if (idx < cur || (idx === cur && curPct >= 0.92)) {
+            statusHtml = `<span class="ch-status read">✓ Прочитано</span>`;
+          } else if (idx === cur) {
+            statusHtml = `<span class="ch-status reading">📖 Читаю</span>`;
+          } else {
+            statusHtml = `<span class="ch-status unread">Не прочитано</span>`;
+          }
+
           return `
             <div class="toc-item ${idx===cur?'current':''}" onclick="closeModal(); renderChapter(${idx}, 0); scheduleBookSave();">
-              <div style="font-size:14px; font-weight:600;">${idx + 1}. ${escapeHtml(ch.title)}</div>
-              <div class="cardiogram-bar">${dots || '<span style="font-size:11px; color:var(--text-muted);">спокойная глава</span>'}</div>
+              <div style="font-size:14px; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis;">${idx + 1}. ${escapeHtml(ch.title)}</div>
+              ${statusHtml}
             </div>`;
         }).join('')}
       `);
@@ -1704,6 +1915,7 @@
 
     function openQuotesModal(tab = 'quotes') {
       const quotes = appState.bookDetails.quotes || [];
+      const bookmarks = appState.bookDetails.bookmarks || [];
       const glossary = appState.bookDetails.glossary || [];
       const markers = appState.settings.customMarkers || DEFAULT_MARKERS;
 
@@ -1712,12 +1924,22 @@
         return `
           <div style="background:var(--bg-panel); border-left:3px solid ${m.color}; padding:10px; border-radius:10px; margin-bottom:8px;">
             <div style="display:flex; justify-content:space-between; font-size:11px; color:${m.color}; margin-bottom:4px;">
-              <span>${escapeHtml(m.name)} · Гл. ${q.ch + 1}</span>
+              <span>${escapeHtml(m.name)} · Гл. ${q.ch + 1} (нажми, чтобы перейти)</span>
               <button class="btn btn-danger" style="padding:2px 7px; font-size:11px;" onclick="appState.bookDetails.quotes=appState.bookDetails.quotes.filter(x=>x.id!=='${q.id}'); renderChapter(appState.currentBook.chapterIdx, appState.currentBook.scrollPct); scheduleBookSave(); openQuotesModal('quotes');">🗑</button>
             </div>
-            <div style="font-size:14px; font-style:italic;" onclick="closeModal(); renderChapter(${q.ch}, 0);">«${escapeHtml(q.text)}»</div>
+            <div style="font-size:14px; font-style:italic; cursor:pointer;" onclick="jumpToBookSpot(${q.ch}, ${q.pIdx}, 0)">«${escapeHtml(q.text)}»</div>
           </div>`;
       }).join('') : '<div style="text-align:center; color:var(--text-muted); padding:20px;">Пока нет цитат.</div>';
+
+      const bHtml = bookmarks.length ? bookmarks.map(bm => `
+        <div style="background:var(--bg-panel); border:1px solid var(--border-soft); padding:10px; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="cursor:pointer; flex:1;" onclick="jumpToBookSpot(${bm.ch}, null, ${bm.scrollPct || 0})">
+            <div style="font-size:12px; font-weight:600; color:var(--accent);">🔖 Глава ${bm.ch + 1} (${Math.round((bm.scrollPct || 0)*100)}%)</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:2px;">${escapeHtml(bm.preview || 'Перейти к закладке')}</div>
+          </div>
+          <button class="btn btn-danger" style="padding:3px 8px; font-size:11px;" onclick="appState.bookDetails.bookmarks=appState.bookDetails.bookmarks.filter(x=>x.id!=='${bm.id}'); updateBookmarkIcon(); scheduleBookSave(); openQuotesModal('bookmarks');">🗑</button>
+        </div>
+      `).join('') : '<div style="text-align:center; color:var(--text-muted); padding:20px;">Нажми значок 🔖 в правом верхнем углу экрана во время чтения, чтобы поставить закладку.</div>';
 
       const gHtml = glossary.length ? glossary.map(g => `
         <div style="background:var(--bg-panel); padding:10px; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:flex-start;">
@@ -1727,24 +1949,63 @@
       `).join('') : '<div style="text-align:center; color:var(--text-muted); padding:20px;">Глоссарий пуст.</div>';
 
       openSheet(`
-        <div class="sheet-title"><span>💬 Цитаты и глоссарий</span></div>
+        <div class="sheet-title"><span>💬 Цитаты, закладки и глоссарий</span></div>
         <div class="tag-row">
           <button class="chip ${tab==='quotes'?'active-tab':''}" onclick="openQuotesModal('quotes')">Цитаты (${quotes.length})</button>
+          <button class="chip ${tab==='bookmarks'?'active-tab':''}" onclick="openQuotesModal('bookmarks')">🔖 Закладки (${bookmarks.length})</button>
           <button class="chip ${tab==='glossary'?'active-tab':''}" onclick="openQuotesModal('glossary')">Глоссарий (${glossary.length})</button>
         </div>
-        ${tab === 'quotes' ? qHtml : gHtml}
+        ${tab === 'quotes' ? qHtml : (tab === 'bookmarks' ? bHtml : gHtml)}
       `);
     }
 
-    /* ======================== ШРИФТЫ, ТЕМЫ И РЕДАКТОР КНИГИ ======================== */
+    function toggleBookmark() {
+      const ch = appState.currentBook.chapterIdx || 0;
+      const pct = Number((appState.currentBook.scrollPct || 0).toFixed(3));
+      const existingIdx = appState.bookDetails.bookmarks.findIndex(b => b.ch === ch && Math.abs((b.scrollPct || 0) - pct) < 0.04);
+
+      if (existingIdx > -1) {
+        appState.bookDetails.bookmarks.splice(existingIdx, 1);
+      } else {
+        // Берём первую видимую строчку текста на экране для превью закладки
+        let preview = appState.parsedChapters[ch]?.title || '';
+        const paras = document.querySelectorAll('.para-text');
+        for (const p of paras) {
+          const rect = p.getBoundingClientRect();
+          if (rect.top >= 50 && rect.top <= window.innerHeight * 0.6) {
+            preview = '«' + p.textContent.trim().slice(0, 55) + '...»';
+            break;
+          }
+        }
+        appState.bookDetails.bookmarks.push({
+          id: 'bm_' + Date.now(),
+          ch,
+          scrollPct: pct,
+          preview
+        });
+      }
+      updateBookmarkIcon();
+      scheduleBookSave();
+    }
+
+    function updateBookmarkIcon() {
+      const ch = appState.currentBook?.chapterIdx || 0;
+      const pct = appState.currentBook?.scrollPct || 0;
+      const isNearBookmark = (appState.bookDetails.bookmarks || []).some(b => b.ch === ch && Math.abs((b.scrollPct || 0) - pct) < 0.04);
+      const btn = document.getElementById('bookmarkBtn');
+      if (btn) btn.classList.toggle('bookmarked', isNearBookmark);
+    }
+
+    /* ======================== ШРИФТЫ, ТЕМЫ (ВКЛЮЧАЯ СВЕТЛУЮ) И РЕДАКТОР КНИГИ ======================== */
     function openThemeModal() {
       const s = appState.settings;
       const themes = [
-        { id: 'bordeaux', name: 'Пыльное бордо', bg: '#231418', ac: '#C77E8C' },
-        { id: 'charcoal', name: 'Полуночный уголь', bg: '#161618', ac: '#9A98A1' },
-        { id: 'plum',     name: 'Тёмная слива', bg: '#1C1826', ac: '#9E8EC4' },
-        { id: 'sage',     name: 'Ночной шалфей', bg: '#151F1D', ac: '#7FA89E' },
-        { id: 'chocolate',name: 'Горький шоколад', bg: '#1F1916', ac: '#C29B82' }
+        { id: 'bordeaux',  name: 'Пыльное бордо', bg: '#231418', ac: '#C77E8C' },
+        { id: 'charcoal',  name: 'Полуночный уголь', bg: '#161618', ac: '#9A98A1' },
+        { id: 'plum',      name: 'Тёмная слива', bg: '#1C1826', ac: '#9E8EC4' },
+        { id: 'sage',      name: 'Ночной шалфей', bg: '#151F1D', ac: '#7FA89E' },
+        { id: 'chocolate', name: 'Горький шоколад', bg: '#1F1916', ac: '#C29B82' },
+        { id: 'parchment', name: 'Тёплый пергамент (светлая)', bg: '#F5EFE6', ac: '#9E4758' }
       ];
       const fonts = [
         { label: 'Literata (книжный)', val: "'Literata', Georgia, serif" },
@@ -1768,9 +2029,9 @@
         <div style="font-size:12px; color:var(--text-muted); margin:10px 0 6px;">Цветовая тема:</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
           ${themes.map(t => `
-            <button class="btn" style="justify-content:flex-start; ${s.theme===t.id?'border-color:var(--accent);':''}" onclick="updateSetting('theme', '${t.id}'); openThemeModal();">
-              <span style="width:15px; height:15px; border-radius:50%; background:${t.bg}; border:2px solid ${t.ac};"></span>
-              ${t.name}
+            <button class="btn" style="justify-content:flex-start; text-align:left; ${s.theme===t.id?'border-color:var(--accent);':''}" onclick="updateSetting('theme', '${t.id}'); openThemeModal();">
+              <span style="width:15px; height:15px; border-radius:50%; flex-shrink:0; background:${t.bg}; border:2px solid ${t.ac};"></span>
+              <span style="font-size:12px; line-height:1.2;">${t.name}</span>
             </button>
           `).join('')}
         </div>
@@ -1781,7 +2042,7 @@
         </div>
         <div class="ctrl-row" style="margin-bottom:10px;">
           <span class="ctrl-label">Ширина колонки</span>
-          <input type="range" min="60" max="92" value="${s.colWidth || 76}" oninput="updateSetting('colWidth', Number(this.value))" />
+          <input type="range" min="62" max="92" value="${s.colWidth || 78}" oninput="updateSetting('colWidth', Number(this.value))" />
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:13px;">
           <input type="checkbox" ${s.paperTexture !== false ? 'checked' : ''} onchange="updateSetting('paperTexture', this.checked)" />
@@ -1828,7 +2089,7 @@
       document.body.classList.toggle('paper-texture', s.paperTexture !== false);
       document.documentElement.style.setProperty('--reader-font', s.fontFamily || "'Literata', Georgia, serif");
       document.documentElement.style.setProperty('--font-size', (s.fontSize || 17) + 'px');
-      document.documentElement.style.setProperty('--col-width', (s.colWidth || 76) + '%');
+      document.documentElement.style.setProperty('--col-width', (s.colWidth || 78) + '%');
     }
 
     function openEditBookModal(bookId) {
@@ -1869,7 +2130,7 @@
       b.author = document.getElementById('editBookAuthor').value.trim() || b.author;
       b.folders = Array.from(document.querySelectorAll('.book-folder-cb:checked')).map(el => el.value);
       const file = document.getElementById('editCoverFile')?.files?.[0];
-      if (file) b.coverData = await processStickerImage(file, false);
+      if (file) b.coverData = await processCleanImage(file, 360);
 
       persistLocalState();
       closeModal();
@@ -1899,23 +2160,12 @@
       appState.currentBook.scrollPct = pct;
       const inList = appState.books.find(b => b.bookId === appState.currentBook.bookId);
       if (inList) { inList.chapterIdx = appState.currentBook.chapterIdx; inList.scrollPct = pct; }
+      updateBookmarkIcon();
       scheduleBookSave();
     });
 
     function prevChapter() { if (appState.currentBook.chapterIdx > 0) { renderChapter(appState.currentBook.chapterIdx - 1, 0); scheduleBookSave(); } }
     function nextChapter() { if (appState.currentBook.chapterIdx < appState.parsedChapters.length - 1) { renderChapter(appState.currentBook.chapterIdx + 1, 0); scheduleBookSave(); } }
-    function toggleBookmark() {
-      const ch = appState.currentBook.chapterIdx || 0;
-      const idx = appState.bookDetails.bookmarks.findIndex(b => b.ch === ch);
-      idx > -1 ? appState.bookDetails.bookmarks.splice(idx, 1) : appState.bookDetails.bookmarks.push({ ch });
-      updateBookmarkIcon();
-      scheduleBookSave();
-    }
-    function updateBookmarkIcon() {
-      const has = (appState.bookDetails.bookmarks || []).some(b => b.ch === (appState.currentBook?.chapterIdx || 0));
-      const btn = document.getElementById('bookmarkBtn');
-      if (btn) btn.style.borderColor = has ? 'var(--accent)' : 'var(--border-soft)';
-    }
 
     function scheduleBookSave() {
       clearTimeout(appState.saveTimer);
@@ -1940,7 +2190,6 @@
           book_id: id,
           user_id: appState.user.id,
           pin_notes: appState.bookDetails.pinNotes,
-          marginalia: appState.bookDetails.marginalia,
           drawings: appState.bookDetails.drawings,
           quotes: appState.bookDetails.quotes,
           glossary: appState.bookDetails.glossary,
